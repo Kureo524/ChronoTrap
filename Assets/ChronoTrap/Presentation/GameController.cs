@@ -287,7 +287,15 @@ namespace ChronoTrap.Presentation
 
             foreach (List<Cell> cells in _sight)
                 foreach (Cell c in cells)
-                    _board.Overlay("tile_fill", c.X, c.Y, new Color(Palette.Sight.r, Palette.Sight.g, Palette.Sight.b, 0.28f), 0);
+                    _board.Overlay("tile_fill", c.X, c.Y, WithAlpha(Palette.Sight, 0.42f), 0);
+
+            // Ronde à venir des sentinelles (trois prochains tours).
+            for (int i = 0; i < s.Sentinels.Length; i++)
+                for (int t = 1; t < Mathf.Min(4, _future.Count); t++)
+                {
+                    Cell p = _future[t].Sentinels[i].Pos;
+                    _board.Overlay("dot", p.X, p.Y, WithAlpha(Palette.Sight, 0.9f - 0.25f * t), 1);
+                }
 
             // Trajets à venir des boucles précédentes.
             for (int k = 0; k < cur; k++)

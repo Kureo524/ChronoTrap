@@ -1,0 +1,11 @@
+title: Le pont
+hint: Seul le Colosse peut déplacer un bloc lourd. Un bloc poussé dans un trou devient un passage.
+turns: 10
+roster: colossus walker
+exit: 1
+map:
+1%.O..A.X
+2..a#####
+solution:
+1: e e s e
+2: e n e e e e e e e

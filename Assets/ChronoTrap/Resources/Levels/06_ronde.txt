@@ -1,0 +1,14 @@
+title: La ronde
+hint: Une sentinelle voit tout droit devant elle, jusqu'au premier obstacle. Elle ne regarde jamais derrière.
+turns: 9
+roster: walker walker
+exit: 1
+map:
+   v
+   .
+2.....AX
+1a .
+   .
+solution:
+1: e
+2: e e . e e e e e
