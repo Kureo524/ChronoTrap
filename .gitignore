@@ -1,0 +1,30 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-buildid.txt
+
+# IDE / generated
+.vs/
+.vscode/
+.idea/
+*.csproj
+!Tools/**/*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+
+# dotnet tooling (headless tests / bench)
+Tools/**/bin/
+Tools/**/obj/
