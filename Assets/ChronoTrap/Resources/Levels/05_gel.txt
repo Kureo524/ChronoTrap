@@ -1,0 +1,13 @@
+title: Le gel
+hint: L'Horloger fige une porte dans l'état où elle se trouve. Il agit en premier : il faut prévoir le bon tour.
+turns: 9
+roster: clockmaker walker
+exit: 1
+map:
+2..a
+   .
+...A..X
+   1
+solution:
+1: . . . N
+2: e e e s s e e e

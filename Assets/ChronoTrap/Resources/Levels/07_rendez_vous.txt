@@ -1,0 +1,15 @@
+title: Rendez-vous
+hint: Deux personnages doivent se tenir sur les sorties au même moment. Une porte reste ouverte tant que quelqu'un se tient dans son embrasure.
+turns: 10
+roster: colossus scout walker
+exit: 2
+map:
+1%..a
+#####
+3..A..B.X
+#########
+2b..O.X
+solution:
+1: e e e
+2: e . . . . . e e E e
+3: e e . e e e e e e .
