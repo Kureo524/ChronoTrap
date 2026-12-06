@@ -1,0 +1,61 @@
+using System.Collections.Generic;
+using ChronoTrap.Sim;
+using NUnit.Framework;
+
+namespace ChronoTrap.Tests
+{
+    public class LevelTests
+    {
+        private static IEnumerable<string> LevelIds() => TestLevels.Ids();
+
+        [TestCaseSource(nameof(LevelIds))]
+        public void SolutionWins(string id)
+        {
+            LevelDef level = TestLevels.Load(id);
+            Assert.IsNotEmpty(level.Solution, "Pas de solution de référence");
+            Puzzle puzzle = TestLevels.PlaySolution(level);
+            Assert.IsTrue(puzzle.Won, "La solution ne gagne pas");
+        }
+
+        [TestCaseSource(nameof(LevelIds))]
+        public void SolutionNeedsEveryCharacter(string id)
+        {
+            // Si le niveau se gagne avec moins de personnages que prévu, il est mal conçu.
+            LevelDef level = TestLevels.Load(id);
+            Assert.AreEqual(level.Roster.Count, level.Solution.Count);
+        }
+
+        [TestCaseSource(nameof(LevelIds))]
+        public void ReplayingSolutionGivesSameHashes(string id)
+        {
+            LevelDef level = TestLevels.Load(id);
+            List<ulong> a = Hashes(TestLevels.PlaySolution(level));
+            List<ulong> b = Hashes(TestLevels.PlaySolution(TestLevels.Load(id)));
+            CollectionAssert.AreEqual(a, b);
+        }
+
+        [TestCaseSource(nameof(LevelIds))]
+        public void UndoEverythingThenRedoEverything_RestoresTheSameStates(string id)
+        {
+            Puzzle puzzle = TestLevels.PlaySolution(TestLevels.Load(id));
+            List<ulong> before = Hashes(puzzle);
+            ulong finalHash = puzzle.State.ComputeHash();
+
+            int undone = 0;
+            while (puzzle.Undo()) undone++;
+            Assert.AreEqual(0, puzzle.CurrentLoop);
+            Assert.AreEqual(0, puzzle.State.Turn);
+
+            for (int i = 0; i < undone; i++) Assert.IsTrue(puzzle.Redo());
+            Assert.AreEqual(finalHash, puzzle.State.ComputeHash());
+            CollectionAssert.AreEqual(before, Hashes(puzzle));
+        }
+
+        private static List<ulong> Hashes(Puzzle p)
+        {
+            var list = new List<ulong>();
+            foreach (GameState s in p.Timeline) list.Add(s.ComputeHash());
+            return list;
+        }
+    }
+}
