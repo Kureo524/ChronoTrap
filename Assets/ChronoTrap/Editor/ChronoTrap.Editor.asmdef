@@ -1,0 +1,19 @@
+{
+    "name": "ChronoTrap.Editor",
+    "rootNamespace": "ChronoTrap.EditorTools",
+    "references": [
+        "ChronoTrap.Simulation",
+        "ChronoTrap.Presentation"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

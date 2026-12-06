@@ -1,0 +1,12 @@
+title: Le relais
+hint: Une porte s'ouvre au tour qui suit la pression de sa plaque, et reste ouverte tant que la plaque est tenue.
+turns: 8
+roster: walker walker
+exit: 1
+map:
+1..a...
+.######
+2.A...X
+solution:
+1: e e e
+2: e . . e e e e e

@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+            <ui:VisualElement name="top-bar" class="top-bar">
+                <ui:VisualElement class="top-left">
+                    <ui:Label name="level-title" class="level-title" />
+                    <ui:Label name="objective" class="objective" />
+                </ui:VisualElement>
+                <ui:VisualElement class="turn-box">
+                    <ui:Label text="TOUR" class="small-caps" />
+                    <ui:Label name="turn-counter" class="turn-counter" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="side-panel" class="side-panel">
+                <ui:Label text="BOUCLE EN COURS" class="section-title" />
+                <ui:VisualElement class="current-card">
+                    <ui:VisualElement name="current-portrait" class="portrait" />
+                    <ui:VisualElement class="current-info">
+                        <ui:Label name="current-name" class="current-name" />
+                        <ui:Label name="current-loop" class="current-loop" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="current-ability" class="ability-text" />
+                <ui:Label name="status" class="status" />
+
+                <ui:VisualElement class="button-row">
+                    <ui:Button name="btn-wait" text="Attendre" class="action-button" />
+                    <ui:Button name="btn-end-loop" text="Fin de boucle" class="action-button accent" />
+                </ui:VisualElement>
+                <ui:VisualElement class="button-row">
+                    <ui:Button name="btn-undo" text="Annuler" class="action-button" />
+                    <ui:Button name="btn-redo" text="Rétablir" class="action-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="button-row">
+                    <ui:Button name="btn-restart-loop" text="Refaire la boucle" class="action-button" />
+                    <ui:Button name="btn-restart-level" text="Refaire le niveau" class="action-button" />
+                </ui:VisualElement>
+
+                <ui:Label name="hint" class="hint" />
+                <ui:VisualElement class="spacer" picking-mode="Ignore" />
+                <ui:Label class="controls" text="Clic gauche : se déplacer&#10;Clic droit : capacité&#10;Flèches : déplacer, Maj + flèche : capacité&#10;Espace : attendre   Entrée : fin de boucle&#10;Ctrl+Z / Ctrl+Y : annuler / rétablir&#10;R : refaire la boucle   Échap : menu" />
+                <ui:Button name="btn-menu" text="Menu" class="action-button single" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="timeline-panel" class="timeline-panel">
+                <ui:Label text="TIMELINE" class="section-title" />
+                <ui:VisualElement name="timeline" class="timeline" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="menu" class="overlay">
+            <ui:VisualElement class="menu-box">
+                <ui:Label text="CHRONOTRAP" class="game-title" />
+                <ui:Label text="Une équipe, une seule tranche de temps." class="subtitle" />
+                <ui:VisualElement name="level-list" class="level-list" />
+                <ui:Button name="btn-quit" text="Quitter" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="result" class="overlay dim">
+            <ui:VisualElement class="result-box">
+                <ui:Label name="result-title" class="result-title" />
+                <ui:Label name="result-text" class="result-text" />
+                <ui:VisualElement class="result-buttons">
+                    <ui:Button name="btn-result-primary" class="menu-button accent" />
+                    <ui:Button name="btn-result-secondary" class="menu-button" />
+                    <ui:Button name="btn-result-menu" text="Menu" class="menu-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
