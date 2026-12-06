@@ -4,11 +4,9 @@ turns: 8
 roster: walker scout
 exit: 1
 map:
-##########
-#1.a##...#
-#....O.AX#
-#2...#####
-##########
+1.a##...
+....O.AX
+2...####
 solution:
 1: e e
 2: n e e e E e e
