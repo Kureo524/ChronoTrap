@@ -1,0 +1,13 @@
+title: Contrepoids
+hint: Une caisse posée sur une plaque la maintient enfoncée pour toujours.
+turns: 9
+roster: walker walker
+exit: 1
+map:
+1.*.a
+...b.
+########
+2..A.B.X
+solution:
+1: e e e s
+2: e e . e e e e e

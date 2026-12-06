@@ -1,0 +1,15 @@
+title: L'imprévisible
+hint: Cette sentinelle choisit une nouvelle direction quand elle est bloquée. Sa ronde est la même à chaque boucle : observez-la.
+turns: 12
+roster: walker walker
+exit: 1
+seed: 1
+map:
+1a.....
+.......
+...@...
+.......
+2.....AX
+solution:
+1: e
+2: . . . n e e e e e e s e

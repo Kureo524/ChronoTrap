@@ -59,5 +59,17 @@ namespace ChronoTrap.Tests
             Assert.AreNotEqual(s.ComputeHash(), c.ComputeHash());
             Assert.AreEqual(new Cell(2, 1), s.Crates[0].Pos);
         }
+
+        [Test]
+        public void StateSerializationRoundTrips()
+        {
+            LevelDef level = TestLevels.Load("07_rendez_vous");
+            Puzzle p = TestLevels.PlaySolution(level);
+            foreach (GameState s in p.Timeline)
+            {
+                GameState copy = GameState.Read(new StateReader(s.Serialize()), level);
+                Assert.AreEqual(s.ComputeHash(), copy.ComputeHash());
+            }
+        }
     }
 }
