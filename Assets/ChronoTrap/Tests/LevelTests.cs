@@ -26,6 +26,21 @@ namespace ChronoTrap.Tests
         }
 
         [TestCaseSource(nameof(LevelIds))]
+        public void FirstCharacterCannotWinAlone(string id)
+        {
+            LevelDef level = TestLevels.Load(id);
+            Assert.IsNull(Solver.SolveNextLoop(level, new List<List<CharAction>>()));
+        }
+
+        [TestCaseSource(nameof(LevelIds))]
+        public void NoLoopOfTheSolutionIsSuperfluous(string id)
+        {
+            LevelDef level = TestLevels.Load(id);
+            for (int k = 1; k < level.Solution.Count - 1; k++)
+                Assert.IsNull(Solver.SolveNextLoop(level, level.Solution.GetRange(0, k)), (k + 1) + " boucles suffisent");
+        }
+
+        [TestCaseSource(nameof(LevelIds))]
         public void ReplayingSolutionGivesSameHashes(string id)
         {
             LevelDef level = TestLevels.Load(id);
