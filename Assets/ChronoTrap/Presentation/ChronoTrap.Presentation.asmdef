@@ -1,0 +1,16 @@
+{
+    "name": "ChronoTrap.Presentation",
+    "rootNamespace": "ChronoTrap.Presentation",
+    "references": [
+        "ChronoTrap.Simulation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
