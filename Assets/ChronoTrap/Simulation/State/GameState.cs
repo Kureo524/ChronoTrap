@@ -122,6 +122,50 @@ namespace ChronoTrap.Sim
             foreach (bool filled in PitFilled) w.WriteBool(filled);
         }
 
+        // Inverse de Write. Le niveau n'est pas sérialisé : il est fourni par l'appelant.
+        public static GameState Read(StateReader r, LevelDef level)
+        {
+            var s = Initial(level, 0);
+            s.Turn = r.ReadInt();
+            s.Won = r.ReadBool();
+            s.Rng = DeterministicRandom.Read(r);
+            foreach (CharacterState ch in s.Characters)
+            {
+                ch.Type = (CharacterType)r.ReadByte();
+                ch.Pos = ReadCell(r);
+                ch.Present = r.ReadBool();
+                ch.Captured = r.ReadBool();
+            }
+            foreach (CrateState cr in s.Crates)
+            {
+                cr.Pos = ReadCell(r);
+                cr.Heavy = r.ReadBool();
+                cr.Sunk = r.ReadBool();
+            }
+            foreach (SentinelState se in s.Sentinels)
+            {
+                se.Pos = ReadCell(r);
+                se.Facing = (Dir)r.ReadByte();
+                se.Erratic = r.ReadBool();
+            }
+            for (int i = 0; i < s.DoorOpen.Length; i++)
+            {
+                s.DoorOpen[i] = r.ReadBool();
+                s.DoorFrozen[i] = r.ReadInt();
+            }
+            for (int i = 0; i < s.PitFilled.Length; i++) s.PitFilled[i] = r.ReadBool();
+            return s;
+        }
+
+        public byte[] Serialize()
+        {
+            var w = new StateWriter(256);
+            Write(w);
+            return w.ToArray();
+        }
+
+        private static Cell ReadCell(StateReader r) => new Cell(r.ReadInt(), r.ReadInt());
+
         private static void WriteCell(StateWriter w, Cell c)
         {
             w.WriteInt(c.X);

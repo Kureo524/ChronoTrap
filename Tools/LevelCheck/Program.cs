@@ -34,6 +34,9 @@ public static class Program
             }
             if (failure == null && !puzzle.Won) failure = "ne gagne pas";
             Console.WriteLine("   solution : " + (failure ?? "OK (tour " + puzzle.State.Turn + ")"));
+            ulong timeline = Fnv1a64.OffsetBasis;
+            foreach (GameState s in puzzle.Timeline) timeline = Fnv1a64.Combine(timeline, s.ComputeHash());
+            Console.WriteLine("   empreinte: " + timeline);
             if (failure != null) errors++;
 
             var alone = Solver.SolveNextLoop(level, new List<List<CharAction>>());
